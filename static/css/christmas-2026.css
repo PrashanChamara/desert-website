@@ -1,0 +1,241 @@
+/* Temporary December 2026 presentation layer. All rules require server eligibility. */
+html[data-christmas-active="true"] .christmas-garland {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 13px;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: .96;
+}
+
+.christmas-pine {
+    position: absolute;
+    inset: 0;
+    background-image: url("/static/img/christmas-2026/nav-pine-garland.svg");
+    background-repeat: repeat-x;
+    background-size: 168px 14px;
+    background-position: left top;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.34));
+    pointer-events: none;
+}
+
+.christmas-light {
+    position: absolute;
+    top: 0;
+    left: var(--decoration-x);
+    width: 8px;
+    height: 12px;
+    transform: translateX(-50%);
+    animation: dc-christmas-twinkle 5.2s ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+    pointer-events: none;
+}
+
+.christmas-light::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translateX(-50%);
+    border-radius: 48% 48% 54% 54%;
+    background: radial-gradient(circle at 34% 28%, #fffdf0 0 12%, #ffedb2 31%, #ffc43d 70%, #d99118 100%);
+    box-shadow: 0 0 4px 1px rgba(255,218,130,.72), 0 0 10px 3px rgba(255,193,63,.44);
+}
+.christmas-light::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    width: 4px;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: 1px 1px 0 0;
+    background: #93a58d;
+}
+.christmas-light-white::before {
+    background: radial-gradient(circle at 34% 28%, #fff 0 15%, #f9fbff 38%, #dceaff 100%);
+    box-shadow: 0 0 5px 1px rgba(240,248,255,.82), 0 0 12px 3px rgba(208,230,255,.48);
+}
+.christmas-light-red::before {
+    background: radial-gradient(circle at 34% 28%, #fff4df 0 12%, #ef9d7f 34%, #b74336 100%);
+    box-shadow: 0 0 5px 1px rgba(232,120,95,.66), 0 0 10px 2px rgba(200,63,49,.34);
+}
+.christmas-light-green::before {
+    background: radial-gradient(circle at 34% 28%, #f5ffe7 0 12%, #a7cf8e 34%, #3d8557 100%);
+    box-shadow: 0 0 5px 1px rgba(174,220,142,.62), 0 0 10px 2px rgba(65,144,84,.32);
+}
+
+.christmas-ornament {
+    position: absolute;
+    top: 5px;
+    left: var(--decoration-x);
+    width: 7px;
+    height: 7px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(255,231,167,.78);
+    border-radius: 50%;
+    box-shadow: inset -2px -2px 3px rgba(20,15,8,.34), 0 1px 4px rgba(0,0,0,.32);
+    pointer-events: none;
+}
+.christmas-ornament::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    width: 2px;
+    height: 2px;
+    border: 1px solid #e8c47a;
+    border-bottom: 0;
+    border-radius: 2px 2px 0 0;
+}
+.christmas-ornament-red { background: radial-gradient(circle at 32% 28%, #ffd2a8, #c84637 43%, #7c1f25 100%); }
+.christmas-ornament-gold { background: radial-gradient(circle at 32% 28%, #fff6ca, #e6b643 44%, #9d651d 100%); }
+
+.christmas-star {
+    position: absolute;
+    top: 0;
+    left: var(--decoration-x);
+    color: #ffdc7a;
+    font: 700 8px/1 Georgia, serif;
+    text-shadow: 0 0 5px rgba(255,215,112,.9);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.christmas-bow {
+    position: absolute;
+    top: 1px;
+    left: var(--decoration-x);
+    width: 10px;
+    height: 6px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #f4c65e 0 17%, transparent 20%);
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.35));
+    pointer-events: none;
+}
+.christmas-bow::before,
+.christmas-bow::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    width: 6px;
+    height: 5px;
+    background: linear-gradient(145deg, #e9765b, #a52f35 78%);
+}
+.christmas-bow::before { left: 0; clip-path: polygon(100% 45%, 0 0, 8% 100%); }
+.christmas-bow::after { right: 0; clip-path: polygon(0 45%, 100% 0, 92% 100%); }
+
+@keyframes dc-christmas-twinkle {
+    0%, 100% { opacity: .76; filter: brightness(.94); }
+    50% { opacity: 1; filter: brightness(1.12); }
+}
+
+html[data-christmas-active="true"] #mainNav { box-shadow: inset 0 -1px rgba(191, 225, 255, .18); }
+html[data-christmas-active="true"] #mainNav .dc-nav-inner { position: relative; z-index: 2; }
+html[data-christmas-active="true"] #mainNav .nav-dropdown-wrap { z-index: 1201; }
+html[data-christmas-active="true"] #mainNav #mobileMenu { position: relative; z-index: 3; }
+html[data-christmas-active="true"] footer { position: relative; overflow: hidden; }
+html[data-christmas-active="true"] footer::after {
+    content: "✦  ❄  ✦  ❄  ✦";
+    display: block;
+    padding: 10px 16px 0;
+    color: rgba(218, 236, 255, .55);
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: .7em;
+    pointer-events: none;
+}
+
+html[data-christmas-active="true"] .dc-hero { isolation: isolate; }
+html[data-christmas-active="true"] .dc-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 8% 9%, rgba(255, 204, 0, .12), transparent 22%),
+                radial-gradient(ellipse at 96% 18%, rgba(178, 224, 255, .14), transparent 25%);
+}
+html[data-christmas-active="true"] .dc-hero-copy,
+html[data-christmas-active="true"] .dc-hero-photo,
+html[data-christmas-active="true"] .dc-hero-bottom { position: relative; z-index: 1; }
+
+.christmas-greeting {
+    width: fit-content;
+    max-width: min(100%, 610px);
+    margin: 18px 0 24px;
+    padding: 10px 15px 11px;
+    border-left: 3px solid #ffcc00;
+    border-radius: 0 10px 10px 0;
+    background: linear-gradient(100deg, rgba(0, 31, 102, .76), rgba(0, 51, 153, .35));
+    box-shadow: 0 8px 28px rgba(0, 14, 54, .16);
+}
+.christmas-greeting p {
+    margin: 0 0 2px;
+    color: #ffdc58;
+    font: 700 clamp(1.05rem, 2.2vw, 1.4rem)/1.15 'Teko', sans-serif;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+.christmas-greeting span { color: rgba(255,255,255,.88); font-size: .9rem; line-height: 1.45; }
+
+html[data-christmas-active="true"] [data-mascot] { visibility: hidden; }
+.christmas-mascot {
+    position: fixed;
+    z-index: 56;
+    right: max(72px, calc(env(safe-area-inset-right) + 68px));
+    bottom: max(88px, calc(env(safe-area-inset-bottom) + 84px));
+    display: block;
+    width: clamp(82px, 6.3vw, 92px);
+    aspect-ratio: 4 / 5;
+    pointer-events: none;
+}
+.christmas-mascot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+#christmasSnowfall {
+    position: fixed;
+    z-index: 48;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    contain: strict;
+}
+
+@media (max-width: 767px) {
+    .christmas-garland { height: 10px; opacity: .9; }
+    .christmas-pine { background-size: 116px 10px; }
+    .christmas-light:nth-child(n+9),
+    .christmas-ornament:nth-child(n+20),
+    .christmas-star:nth-child(n+24),
+    .christmas-bow:nth-child(n+26) { display: none; }
+    .christmas-light { transform: translateX(-50%) scale(.72); transform-origin: top center; }
+    .christmas-ornament { top: 4px; width: 6px; height: 6px; }
+    .christmas-star { font-size: 6px; }
+    .christmas-bow { transform: translateX(-50%) scale(.72); transform-origin: top center; }
+    .christmas-greeting { margin: 13px 0 18px; padding: 8px 11px; }
+    .christmas-greeting span { font-size: .8rem; }
+    .christmas-mascot {
+        right: max(74px, calc(env(safe-area-inset-right) + 70px));
+        bottom: max(92px, calc(env(safe-area-inset-bottom) + 88px));
+        width: clamp(70px, 19vw, 92px);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1379px) {
+    .christmas-garland { height: 12px; }
+    .christmas-pine { background-size: 138px 12px; }
+    .christmas-light:nth-child(n+14),
+    .christmas-ornament:nth-child(n+21),
+    .christmas-star:nth-child(n+24),
+    .christmas-bow:nth-child(n+26) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #christmasSnowfall { display: none !important; }
+    .christmas-light { animation: none !important; }
+}

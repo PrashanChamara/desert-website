@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-AE">
+<html lang="en-AE"{% if christmas_theme_active %} data-christmas-active="true" data-christmas-remaining-ms="{{ christmas_theme_remaining_ms }}"{% endif %}>
 <head>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G4SVWFK56S"></script>
@@ -475,6 +475,9 @@
 
     <!-- Per-page extra head (Schema, etc.) -->
     {% block extra_head %}{% endblock %}
+    {% if christmas_theme_active %}
+    <link id="christmas2026Stylesheet" rel="stylesheet" href="{{ url_for('static', filename='css/christmas-2026.css') }}?v=20261211-2">
+    {% endif %}
 </head>
 
 <body class="bg-slate-50">
@@ -514,6 +517,24 @@
      MAIN NAVIGATION
 ============================================================= -->
 <nav id="mainNav" class="sticky top-0 w-full z-50 transition-all duration-300" aria-label="Main navigation">
+    {% if christmas_theme_active %}
+    <div class="christmas-garland" data-seasonal aria-hidden="true">
+        <span class="christmas-pine"></span>
+        {% for bulb in range(16) %}
+        <span class="christmas-light{% if loop.index0 % 7 == 3 %} christmas-light-white{% elif loop.index0 % 11 == 5 %} christmas-light-red{% elif loop.index0 % 13 == 8 %} christmas-light-green{% endif %}"
+              style="--decoration-x:{{ 3 + loop.index0 * 6.25 }}%;--twinkle-delay:{{ loop.index0 * 0.31 }}s"></span>
+        {% endfor %}
+        <span class="christmas-ornament christmas-ornament-red" style="--decoration-x:18%"></span>
+        <span class="christmas-ornament christmas-ornament-gold" style="--decoration-x:43%"></span>
+        <span class="christmas-ornament christmas-ornament-red" style="--decoration-x:69%"></span>
+        <span class="christmas-ornament christmas-ornament-gold" style="--decoration-x:91%"></span>
+        <span class="christmas-star" style="--decoration-x:10%">✦</span>
+        <span class="christmas-star" style="--decoration-x:57%">✦</span>
+        <span class="christmas-star" style="--decoration-x:84%">✦</span>
+        <span class="christmas-bow" style="--decoration-x:31%"></span>
+        <span class="christmas-bow" style="--decoration-x:78%"></span>
+    </div>
+    {% endif %}
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="dc-nav-inner flex justify-between items-center h-16 md:h-[68px]">
 
@@ -991,6 +1012,8 @@
         </div>
     </div>
 </footer>
+
+{% if christmas_theme_active %}<script src="{{ url_for('static', filename='js/christmas-2026.js') }}?v=20261210-3" defer></script>{% endif %}
 
 
 <!-- ============================================================

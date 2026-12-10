@@ -113,7 +113,11 @@
             if (event.matches) useStaticFallback();
             else startMascotVideo();
         });
-        startMascotVideo();
+        if (document.documentElement.hasAttribute('data-christmas-active')) {
+            document.addEventListener('desertcubs:christmas-expired', startMascotVideo, { once: true });
+        } else {
+            startMascotVideo();
+        }
     }
 
 })();

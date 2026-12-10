@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, abort, Response, redirect
+from flask import Flask, render_template, request, abort, Response, redirect, jsonify, g
 from flask_compress import Compress
 import os
 import math
@@ -8,9 +8,42 @@ import hmac
 import glob
 import time
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 app = Flask(__name__)
 Compress(app)
+
+# Seasonal experiences use an explicit UAE clock. The regular site remains the
+# default outside this strictly bounded window.
+DUBAI_TZ = ZoneInfo('Asia/Dubai')
+CHRISTMAS_THEME_START = datetime(2026, 12, 1, 0, 0, 0, tzinfo=DUBAI_TZ)
+CHRISTMAS_THEME_END = datetime(2027, 1, 1, 0, 0, 0, tzinfo=DUBAI_TZ)
+
+
+def dubai_now():
+    """Return the authoritative current time in the academy's UAE timezone."""
+    return datetime.now(DUBAI_TZ)
+
+
+def is_christmas_theme_active(now=None):
+    """Use an injectable, timezone-aware clock for deterministic boundary tests."""
+    current = now if now is not None else dubai_now()
+    if current.tzinfo is None or current.utcoffset() is None:
+        current = current.replace(tzinfo=DUBAI_TZ)
+    else:
+        current = current.astimezone(DUBAI_TZ)
+    return CHRISTMAS_THEME_START <= current < CHRISTMAS_THEME_END
+
+
+def christmas_theme_remaining_ms(now):
+    """Round up so browser timers never end the theme before Dubai midnight."""
+    if now.tzinfo is None or now.utcoffset() is None:
+        now = now.replace(tzinfo=DUBAI_TZ)
+    else:
+        now = now.astimezone(DUBAI_TZ)
+    if not is_christmas_theme_active(now):
+        return 0
+    return math.ceil((CHRISTMAS_THEME_END - now).total_seconds() * 1000)
 
 # ---------------------------------------------------------
 # PERFORMANCE: Cache static assets for 30 days
@@ -20,6 +53,9 @@ def add_performance_headers(response):
     # Cache static files aggressively
     if request.path.startswith('/static/'):
         response.headers['Cache-Control'] = 'public, max-age=2592000, immutable'
+    elif getattr(g, 'christmas_theme_active', False):
+        # Do not let a cached seasonal HTML shell outlive its server-side window.
+        response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
     # Add security headers
     response.headers['X-Frame-Options'] = 'SAMEORIGIN'
     response.headers['X-Content-Type-Options'] = 'nosniff'
@@ -51,7 +87,28 @@ def dubai_today():
 
 @app.context_processor
 def inject_site_links():
-    return {'season_registration_url': SEASON_REGISTRATION_URL}
+    now = dubai_now()
+    active = is_christmas_theme_active(now)
+    g.christmas_theme_active = active
+    remaining_ms = christmas_theme_remaining_ms(now)
+    return {
+        'season_registration_url': SEASON_REGISTRATION_URL,
+        'christmas_theme_active': active,
+        'christmas_theme_remaining_ms': remaining_ms,
+    }
+
+
+@app.route('/api/seasonal-theme-status')
+def seasonal_theme_status():
+    now = dubai_now()
+    active = is_christmas_theme_active(now)
+    response = jsonify({
+        'active': active,
+        'remaining_ms': christmas_theme_remaining_ms(now),
+        'ends_at': CHRISTMAS_THEME_END.isoformat(),
+    })
+    response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+    return response
 
 # ---------------------------------------------------------
 # DATA: BRANCH NETWORK

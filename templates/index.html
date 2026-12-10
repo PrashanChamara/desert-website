@@ -14,6 +14,7 @@
             <p class="dc-kicker"><span aria-hidden="true"></span> Siraj Finance Desert Cubs · Est. 2007 · 2026/27 season began 05 September 2026</p>
             <h1 id="home-title">We don’t just train cricketers.<br><span>We build legends.</span></h1>
             <p class="dc-hero-lede">From grassroots cricket to national teams, international stages and the IPL.</p>
+            {% if christmas_theme_active %}<div class="christmas-greeting" data-seasonal><p>MERRY CHRISTMAS FROM DESERT CUBS</p><span>Wishing our players, parents, coaches and the entire Desert Cubs family a joyful festive season.</span></div>{% endif %}
             <div class="dc-actions">
                 <a class="dc-button dc-button-gold" href="{{ season_registration_url }}" target="_blank" rel="noopener" data-track-event="season_register_click" data-track-label="Homepage legacy hero">Join Desert Cubs <span aria-hidden="true">↗</span></a>
                 <a class="dc-button dc-button-outline" href="#legacy">Explore our legacy <span aria-hidden="true">↓</span></a>
@@ -299,6 +300,14 @@
     </video>
     <img src="{{ url_for('static', filename='img/homepage/mascot-flag-wave-poster.webp') }}" alt="" width="512" height="640" loading="eager" decoding="async">
 </div>
+{% if christmas_theme_active %}
+<picture class="christmas-mascot" data-seasonal aria-hidden="true">
+    <source media="(prefers-reduced-motion: reduce)" type="image/webp" srcset="{{ url_for('static', filename='img/christmas-2026/mascot-christmas-static.webp') }}">
+    <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="{{ url_for('static', filename='img/christmas-2026/mascot-christmas-animated.webp') }}">
+    <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="{{ url_for('static', filename='img/christmas-2026/mascot-christmas-animated.gif') }}">
+    <img src="{{ url_for('static', filename='img/christmas-2026/mascot-christmas.png') }}" width="1122" height="1402" alt="" loading="eager" decoding="async">
+</picture>
+{% endif %}
 
     <div class="dc-video-overlay" id="dcVideoOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="dcVideoTitle">
         <div class="dc-video-dialog"><button class="dc-video-close" type="button" aria-label="Close video">×</button><video id="dcVideoPlayer" controls playsinline preload="none"></video><h2 id="dcVideoTitle" class="dc-video-dialog-title"></h2></div>
