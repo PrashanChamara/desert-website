@@ -29,10 +29,10 @@
         "suggestedMaxAge": 16
       },
       "offers": [
-        {"@type": "Offer", "name": "24 Sessions", "price": "1950", "priceCurrency": "AED", "availability": "https://schema.org/InStock"},
-        {"@type": "Offer", "name": "18 Sessions", "price": "1790", "priceCurrency": "AED", "availability": "https://schema.org/InStock"},
-        {"@type": "Offer", "name": "12 Sessions", "price": "1390", "priceCurrency": "AED", "availability": "https://schema.org/InStock"},
-        {"@type": "Offer", "name": "Single Session", "price": "150", "priceCurrency": "AED", "availability": "https://schema.org/InStock"}
+        {"@type": "Offer", "name": "24 Sessions", "price": "1950", "priceCurrency": "AED", "availability": "https://schema.org/{{ "InStock" if camp_open else "Discontinued" }}"},
+        {"@type": "Offer", "name": "18 Sessions", "price": "1790", "priceCurrency": "AED", "availability": "https://schema.org/{{ "InStock" if camp_open else "Discontinued" }}"},
+        {"@type": "Offer", "name": "12 Sessions", "price": "1390", "priceCurrency": "AED", "availability": "https://schema.org/{{ "InStock" if camp_open else "Discontinued" }}"},
+        {"@type": "Offer", "name": "Single Session", "price": "150", "priceCurrency": "AED", "availability": "https://schema.org/{{ "InStock" if camp_open else "Discontinued" }}"}
       ]
     },
     {
@@ -71,14 +71,14 @@
             <span style="color:#FFCC00;">Summer Camp 2026</span>
         </h1>
         <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-9 font-light leading-relaxed">
-            Train, play, grow and lead with Desert Cubs this summer. Choose from DPS Gardens, BSA DIP or SIS Al Qusais and secure your place through the online registration form.
+            The 2026 programme ran at DPS Gardens, BSA DIP and SIS Al Qusais. Explore the sessions below.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
-            <a href="{{ registration_url }}" target="_blank" rel="noopener"
+            {% if camp_open %}<a href="{{ registration_url }}" target="_blank" rel="noopener"
                class="inline-flex items-center gap-2 font-black py-4 px-8 rounded-full text-base transition-all shadow-lg"
                style="background:#FFCC00;color:#001f66;">
                 <i class="fas fa-clipboard-check"></i> Register Online
-            </a>
+            </a>{% endif %}
             <a href="#camp-locations"
                class="inline-flex items-center gap-2 font-bold py-4 px-8 rounded-full text-base transition-all"
                style="border:2px solid rgba(255,255,255,0.4);color:#ffffff;">
@@ -115,14 +115,14 @@
 ============================================================= -->
 <div class="py-5 text-center" style="background:#FFCC00;">
     <div class="max-w-6xl mx-auto px-4 flex flex-wrap items-center justify-center gap-4">
-        <span class="font-display font-black text-xl uppercase" style="color:#001f66;">Registrations Open Now</span>
+        <span class="font-display font-black text-xl uppercase" style="color:#001f66;">{{ "Registrations Open Now" if camp_open else "Summer Camp 2026 has ended" }}</span>
         <span class="hidden md:block text-2xl" style="color:#001f66;">·</span>
         <span class="font-bold text-sm" style="color:#003399;">14 July to 23 August 2026</span>
-        <a href="{{ registration_url }}" target="_blank" rel="noopener"
+        {% if camp_open %}<a href="{{ registration_url }}" target="_blank" rel="noopener"
            class="inline-flex items-center gap-2 font-black px-6 py-2.5 rounded-full text-sm uppercase"
            style="background:#001f66;color:#ffffff;">
             Register <i class="fas fa-arrow-right"></i>
-        </a>
+        </a>{% endif %}
     </div>
 </div>
 
@@ -136,13 +136,13 @@
                 Continue After Summer Camp
             </p>
             <p class="text-sm md:text-base" style="color:#cbd5e1;">
-                Summer Camp concludes 23 August. Continue your child's cricket journey with Desert Cubs Term 1 beginning 05 September 2026.
+                Find weekly training at our five centres in Dubai and Sharjah.
             </p>
         </div>
         <a href="{{ season_registration_url }}" target="_blank" rel="noopener"
            class="inline-flex items-center gap-2 font-black px-7 py-3 rounded-full text-sm uppercase whitespace-nowrap"
            style="background:#FFCC00;color:#001f66;">
-            Register for Term 1 <i class="fas fa-arrow-right"></i>
+            Register for 2026/27 <i class="fas fa-arrow-right"></i>
         </a>
     </div>
 </section>
@@ -247,11 +247,11 @@
                 <p class="text-lg leading-relaxed mb-6" style="color:#475569;">
                     Choose the package that suits your child's summer schedule. Every session includes junior cricket training, coached drills, match play and supervised practice with Desert Cubs coaches.
                 </p>
-                <a href="{{ registration_url }}" target="_blank" rel="noopener"
+                {% if camp_open %}<a href="{{ registration_url }}" target="_blank" rel="noopener"
                    class="inline-flex items-center gap-2 font-black py-4 px-8 rounded-full text-base transition-all shadow-lg"
                    style="background:#FFCC00;color:#001f66;">
                     <i class="fas fa-clipboard-check"></i> Register for Summer Camp
-                </a>
+                </a>{% endif %}
             </div>
 
             <div class="grid sm:grid-cols-2 gap-5">
@@ -320,7 +320,7 @@
 <!-- ============================================================
      REGISTRATION FORM
 ============================================================= -->
-<section id="summer-register" class="py-20" style="background:#f8fafc;">
+{% if camp_open %}<section id="summer-register" class="py-20" style="background:#f8fafc;">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-10">
             <p class="section-tag mb-3" style="color:#003399;">Online Registration</p>
@@ -338,7 +338,7 @@
                     title="Desert Cubs Summer Camp Registration Form">Loading...</iframe>
         </div>
     </div>
-</section>
+</section>{% endif %}
 
 
 <!-- ============================================================
@@ -360,11 +360,11 @@
         <div class="space-y-4">
             <div class="rounded-2xl p-6" style="background:#f8fafc;border:1px solid #e2e8f0;">
                 <h3 class="font-bold text-base mb-2" style="color:#001f66;">Who can join the summer camp?</h3>
-                <p class="text-sm" style="color:#475569;">The 2026 Summer Camp is open for junior cricketers aged 8 to 16. Players will be grouped by age and ability where needed.</p>
+                <p class="text-sm" style="color:#475569;">The 2026 Summer Camp was held for junior cricketers aged 8 to 16. Players will be grouped by age and ability where needed.</p>
             </div>
             <div class="rounded-2xl p-6" style="background:#f8fafc;border:1px solid #e2e8f0;">
                 <h3 class="font-bold text-base mb-2" style="color:#001f66;">Which locations are available?</h3>
-                <p class="text-sm" style="color:#475569;">You can register for DPS Gardens, Baseline Sports Academy in DIP, or SIS Al Qusais. Each location has its own weekly training days and session time.</p>
+                <p class="text-sm" style="color:#475569;">The venues were DPS Gardens, Baseline Sports Academy in DIP, or SIS Al Qusais. Each location has its own weekly training days and session time.</p>
             </div>
             <div class="rounded-2xl p-6" style="background:#f8fafc;border:1px solid #e2e8f0;">
                 <h3 class="font-bold text-base mb-2" style="color:#001f66;">Can my child attend a single session?</h3>
@@ -372,7 +372,7 @@
             </div>
             <div class="rounded-2xl p-6" style="background:#f8fafc;border:1px solid #e2e8f0;">
                 <h3 class="font-bold text-base mb-2" style="color:#001f66;">How do I register?</h3>
-                <p class="text-sm" style="color:#475569;">Use the online registration form on this page. You can also call or WhatsApp +971 58 827 4266 for help with location, package and availability.</p>
+                <p class="text-sm" style="color:#475569;">For upcoming dates, call or WhatsApp +971 58 827 4266 for help with location, package and availability.</p>
             </div>
         </div>
     </div>
@@ -393,14 +393,14 @@
             Ready for<br><span style="color:#FFCC00;">Summer Cricket?</span>
         </h2>
         <p class="text-lg mb-4" style="color:#94a3b8;">
-            Places are limited across DPS, BSA and SIS. Register early to secure your preferred location and package.
+            Contact us about the next holiday programme.
         </p>
         <div class="flex flex-wrap justify-center gap-4 mt-8">
-            <a href="{{ registration_url }}" target="_blank" rel="noopener"
+            {% if camp_open %}<a href="{{ registration_url }}" target="_blank" rel="noopener"
                class="inline-flex items-center gap-2 font-black py-4 px-8 rounded-full text-base transition-all shadow-lg"
                style="background:#FFCC00;color:#001f66;">
                 <i class="fas fa-clipboard-check"></i> Register Online
-            </a>
+            </a>{% endif %}
             <a href="tel:+971588274266"
                class="inline-flex items-center gap-2 font-bold py-4 px-8 rounded-full text-base transition-all"
                style="border:2px solid rgba(255,255,255,0.4);color:#ffffff;">

@@ -1,4 +1,4 @@
-<main class="ses-page" id="ses-main">
+<div class="ses-page" id="ses-main">
     <a class="ses-skip-nav" href="#beginner-coaching">Skip to Sharjah coaching information</a>
 
     <section class="ses-hero" aria-labelledby="ses-hero-title">
@@ -213,19 +213,6 @@
         </div>
     </section>
 
-    <section class="ses-section" id="training-schedule">
-        <div class="ses-shell">
-            <div class="ses-section-head">
-                <p class="ses-eyebrow">Current SES timetable</p>
-                <h2>Sharjah English School Weekend Training Timings</h2>
-                <p class="ses-lede">View the current SES weekend coaching timetable below. Please be punctual so coaching sessions can commence on time.</p>
-            </div>
-            <figure class="ses-schedule-art">
-                <img src="{{ url_for('static', filename='img/' + branch.schedule_img) }}" alt="Current Sharjah English School weekend cricket coaching timetable" width="1080" height="1350" loading="lazy">
-            </figure>
-        </div>
-    </section>
-
     <section class="ses-section ses-section-white" id="local-proof">
         <div class="ses-shell ses-two-col ses-two-col-reverse">
             <figure class="ses-image-card">
@@ -337,4 +324,4 @@
     </dialog>
 
     <script src="{{ url_for('static', filename='js/ses-location.js') }}"></script>
-</main>
+</div>

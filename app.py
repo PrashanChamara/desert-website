@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, abort, Response, redirect, jsonify, g
+from flask import send_from_directory, Flask, render_template, request, abort, Response, redirect, jsonify, g
 from flask_compress import Compress
 import os
 import math
@@ -1077,16 +1077,25 @@ def seo(title=None, description=None, keywords=None, canonical=None, og_image=No
 # ROUTES
 # ---------------------------------------------------------
 
+BUSINESS_PROOF = 'openai-business-profile-707f5cd0d0bb33e17fa87cbad9e7fc39ac11d2824d8f8623ed73175d6c5fb44b.html'
+
+
+@app.route('/' + BUSINESS_PROOF)
+def business_verification():
+    return send_from_directory(app.root_path, BUSINESS_PROOF)
+
+
 @app.route('/')
 def index():
     active_tournament = get_active_tournament()
     meta = seo(
         title="Cricket Academy Dubai & Sharjah | 2026/27 Registration | Desert Cubs",
-        description="Register for the Desert Cubs 2026/27 junior cricket season starting 05 September 2026. Five cricket coaching centres across Dubai and Sharjah for boys and girls.",
+        description="Explore junior cricket coaching in Dubai and Sharjah. Compare weekly sessions at five Desert Cubs centres, meet our players and register for 2026/27.",
         keywords="best cricket academy UAE, best cricket academy Dubai, UAE junior cricket coaching, junior cricket Dubai, Sharjah junior cricket coaching, cricket academy UAE, cricket coaching UAE, kids cricket UAE, youth cricket academy Dubai, UAE national cricket player pathway",
-        canonical="https://www.desertcubs.com/"
+        canonical="https://www.desertcubs.com/",
+        og_image="https://www.desertcubs.com/static/img/ecb-2026-27/ecb-17-teams-og.jpg"
     )
-    return render_template('index.html', meta=meta, branches=BRANCHES, active_tournament=active_tournament, sponsors=SPONSORS, tours=TOURS, season_registration_url=SEASON_REGISTRATION_URL, weekly_schedule=WEEKLY_TRAINING_SCHEDULE, master_classes=MASTER_CLASSES[:3], academy_videos=HOMEPAGE_EXPERIENCE_VIDEOS, testimonial_videos=HOMEPAGE_TESTIMONIAL_VIDEOS)
+    return render_template('index.html', latest_posts=get_blog_posts()[:3], meta=meta, branches=BRANCHES, active_tournament=active_tournament, sponsors=SPONSORS, tours=TOURS, season_registration_url=SEASON_REGISTRATION_URL, weekly_schedule=WEEKLY_TRAINING_SCHEDULE, master_classes=MASTER_CLASSES[:3], academy_videos=HOMEPAGE_EXPERIENCE_VIDEOS, testimonial_videos=HOMEPAGE_TESTIMONIAL_VIDEOS)
 
 
 @app.route('/tours')
@@ -1307,12 +1316,12 @@ def girls_cricket():
 def summer_camp():
     meta = seo(
         title="Cricket Summer Camp Dubai 2026 | Holiday Cricket Camp UAE | Desert Cubs",
-        description="Desert Cubs cricket summer camp 2026 for ages 8-16 from 14 July to 23 August at DPS Gardens, BSA DIP and SIS Al Qusais. Packages from AED 150. Register online now!",
+        description="Desert Cubs cricket summer camp 2026 for ages 8-16 from 14 July to 23 August at DPS Gardens, BSA DIP and SIS Al Qusais. View the completed programme.",
         keywords="cricket summer camp Dubai 2026, cricket holiday camp UAE, kids cricket camp Dubai, summer cricket camp Sharjah, DPS Gardens cricket camp, BSA DIP cricket camp, SIS Al Qusais cricket camp, cricket camp UAE ages 8-16, best cricket summer camp Dubai",
         canonical="https://www.desertcubs.com/summer-camp",
         og_image="https://www.desertcubs.com/static/img/Desert_cubs_logo.png"
     )
-    return render_template('summer_camp.html', meta=meta)
+    return render_template('summer_camp.html', meta=meta, camp_open=dubai_now().date().isoformat() <= '2026-08-23')
 
 
 @app.route('/legends')
