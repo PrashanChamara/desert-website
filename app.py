@@ -1257,6 +1257,7 @@ def location_detail(branch_id):
         meta=meta,
         season_registration_url=page_registration_url,
         schedule_centre=schedule_centre,
+        weekly_schedule=WEEKLY_TRAINING_SCHEDULE,
     )
 
 

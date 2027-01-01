@@ -22,7 +22,6 @@
     ]
 }
 </script>
-<link rel="preload" as="image" href="{{ url_for('static', filename='img/homepage/ecb-capping-group-2026-1600.webp') }}" imagesrcset="{{ url_for('static', filename='img/homepage/ecb-capping-group-2026-960.webp') }} 960w, {{ url_for('static', filename='img/homepage/ecb-capping-group-2026-1600.webp') }} 1600w, {{ url_for('static', filename='img/homepage/ecb-capping-group-2026-2200.webp') }} 2200w" imagesizes="(max-width: 939px) 100vw, 56vw">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage-refinement.css') }}">
 {% endblock %}
@@ -30,29 +29,26 @@
 {% block content %}
 <div class="dc-home">
 
-    <section class="dc-hero" aria-labelledby="home-title">
-        <div class="dc-wrap dc-hero-copy">
-            <p class="dc-kicker"><span aria-hidden="true"></span> Dubai &amp; Sharjah · Est. 2007</p>
-            <h1 id="home-title">We don’t just<br>train cricketers.<br><span>We build legends.</span></h1>
-            <p class="dc-hero-lede">From grassroots cricket to national teams, international stages and the IPL.</p>
+    <section class="opener">
+        <div class="intro-copy">
+            <p class="label">Desert Cubs Cricket Academy</p>
+            <h1 id="home-title">Great cricketers<br><span>start here.</span></h1>
+            <p>Junior cricket coaching across Dubai and Sharjah. From your first net session to competitive matches, train with a group that fits your game.</p>
             {% if christmas_theme_active %}<div class="christmas-greeting" data-seasonal><p>MERRY CHRISTMAS FROM DESERT CUBS</p><span>Wishing our players, parents, coaches and the entire Desert Cubs family a joyful festive season.</span></div>{% endif %}
             <div class="dc-actions">
-                <a class="dc-button dc-button-gold" href="{{ season_registration_url }}" target="_blank" rel="noopener" data-track-event="season_register_click" data-track-label="Homepage legacy hero">Join Desert Cubs <span aria-hidden="true">↗</span></a>
+                <a class="dc-button dc-button-gold" href="{{ season_registration_url }}" target="_blank" rel="noopener" data-track-event="season_register_click" data-track-label="Homepage legacy hero">Register now <span aria-hidden="true">↗</span></a>
                 <a class="dc-button dc-button-outline" href="#locations">Find your centre <span aria-hidden="true">↓</span></a>
             </div>
         </div>
-        <figure class="dc-hero-photo dc-wrap">
-            <picture>
-                <source type="image/webp" srcset="{{ url_for('static', filename='img/homepage/ecb-capping-group-2026-960.webp') }} 960w, {{ url_for('static', filename='img/homepage/ecb-capping-group-2026-1600.webp') }} 1600w, {{ url_for('static', filename='img/homepage/ecb-capping-group-2026-2200.webp') }} 2200w" sizes="(max-width: 939px) 100vw, 56vw">
-                <img src="{{ url_for('static', filename='img/homepage/ecb-capping-group-2026-1600.webp') }}" alt="Desert Cubs players and coaches at the 2026/27 ECB National Academy League capping ceremony on 27 September 2026" width="2200" height="1276" fetchpriority="high" loading="eager">
-            </picture>
-            <figcaption><span>2026 DC Capping Ceremony</span><span>ECB National Academy League · 27 September 2026</span></figcaption>
-        </figure>
-            <div class="dc-hero-facts" aria-label="Desert Cubs in 2026/27">
-                <div><strong>17</strong><span>ECB league teams</span></div>
-                <div><strong>220+</strong><span>Players at the 2026/27 capping ceremony</span></div>
-                <div><strong>5</strong><span>Active training centres</span></div>
-            </div>
+        <img class="lead-shot" src="/static/img/homepage/match-batting-1440.webp"
+             srcset="{% for w in [640,960,1440,1920] %}/static/img/homepage/match-batting-{{ w }}.webp {{ w }}w{{ ', ' if not loop.last }}{% endfor %}"
+             sizes="(min-width: 900px) 57vw, 100vw" width="1440" height="959"
+             fetchpriority="high" alt="A young Desert Cubs batter plays a shot with the wicketkeeper ready behind the stumps">
+    </section>
+    <section class="score" id="legacy" aria-label="Academy milestones">
+        <a id="legacy-title" href="/about">Founded in Sharjah <strong>2007</strong></a>
+        <a href="/legends"><strong>15,000+</strong> alumni</a>
+        <a href="#locations"><strong>5</strong> active centres</a>
         <div class="fixture-line">
             <a class="dc-fixtures" href="#weekly-schedule">Weekly timetable ↗</a>
             <div class="dc-mascot is-static" data-mascot aria-hidden="true">
@@ -72,106 +68,72 @@
         </div>
     </section>
 
-    <section class="dc-section dc-legacy" id="legacy" aria-labelledby="legacy-title">
-        <div class="dc-wrap dc-legacy-grid">
-            <div>
-                <p class="dc-eyebrow">From 11 young cricketers to a UAE-wide academy</p>
-                <h2 id="legacy-title">The Desert Cubs legacy.</h2>
-                <p class="dc-body">Founded in Sharjah in 2007, Desert Cubs has grown into a junior cricket academy serving families across Dubai and Sharjah. The journey brings together structured coaching, match opportunities, international tours and a community that stays with its players.</p>
-                <a class="dc-text-link" href="/about">Discover the Desert Cubs story <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="dc-legacy-stats" aria-label="Desert Cubs legacy">
-                <div><strong>2007</strong><span>Founded in Sharjah</span></div>
-                <div><strong>15,000+</strong><span>Alumni</span></div>
-                <div><strong>11</strong><span>Founding players</span></div>
-                <div><strong>Dubai + Sharjah</strong><span>Girls and boys since day one</span></div>
-            </div>
-        </div>
-        <div class="dc-wrap dc-legacy-links">
-            <a href="/tournaments"><span>01</span><strong>Compete</strong><small>Academy leagues and ECB competition</small><b aria-hidden="true">↗</b></a>
-            <a href="/tours"><span>02</span><strong>Travel</strong><small>International cricket tours and match experience</small><b aria-hidden="true">↗</b></a>
-            <a href="/legends"><span>03</span><strong>Progress</strong><small>Follow the players and their journeys</small><b aria-hidden="true">↗</b></a>
-        </div>
-    </section>
-
-    <section class="dc-section dc-journey" id="cricket-journey" aria-labelledby="journey-title">
-        <div class="dc-wrap">
-            <div class="dc-section-head dc-section-head-dark">
-                <p class="dc-eyebrow">A place to start. Room to grow.</p>
-                <h2 id="journey-title">Every legend<br><span>starts somewhere.</span></h2>
-                <p class="dc-body">Explore the programmes, people and places that make up Desert Cubs.</p>
-            </div>
-            <div class="dc-journey-grid">
-                <article class="dc-journey-card"><img class="dc-coaching-card-image" srcset="/static/img/homepage/coach-480.webp 480w, /static/img/homepage/cricket-coaching-2026-10-v2.webp 720w" sizes="(max-width:759px) 92vw, 52vw" src="{{ url_for('static', filename='img/homepage/cricket-coaching-2026-10-v2.webp') }}" alt="Desert Cubs coach working closely with a young player during a batting session" width="720" height="1280" loading="lazy" decoding="async"><div><span>Build your skills</span><h3>Cricket coaching</h3><p>Start with the basics, develop your technique in junior squads and put it to work in competitive matches. Ask your centre about specialist coaching.</p><a href="#weekly-schedule">View training times <span aria-hidden="true">→</span></a></div></article>
-                <article class="dc-journey-card"><img src="{{ url_for('static', filename='img/homepage/girls-cricket.webp') }}" srcset="{{ url_for('static', filename='img/homepage/girls-cricket-720.webp') }} 720w, {{ url_for('static', filename='img/homepage/girls-cricket.webp') }} 1100w" sizes="(max-width: 700px) 35vw, (max-width: 1100px) 45vw, 350px" alt="Desert Cubs girls cricket team together at an academy event" width="4893" height="3256" loading="lazy"><div><span>Every player belongs</span><h3>Girls’ cricket</h3><p>Discover girls’ coaching and the stories of Desert Cubs women cricketers.</p><a href="/girls-cricket">Explore girls’ cricket <span aria-hidden="true">→</span></a></div></article>
-                <article class="dc-journey-card"><img src="{{ url_for('static', filename='img/blog/2026-05-13_beat-the-heat-summer-cricket-camp-2026.webp') }}" alt="Junior cricketers at the Desert Cubs summer camp in 2026" width="900" height="600" loading="lazy"><div><span>School holiday cricket</span><h3>Camps &amp; programmes</h3><p>See published camp information and contact the academy about upcoming dates.</p><a href="/summer-camp">Explore camp information <span aria-hidden="true">→</span></a></div></article>
-            </div>
+    <section class="chapter programme" id="cricket-journey">
+        <img src="/static/img/homepage/bowling-coach-800.webp" srcset="/static/img/homepage/bowling-coach-400.webp 400w, /static/img/homepage/bowling-coach-800.webp 800w" sizes="(max-width:759px) 96vw, 33vw" width="800" height="1201" loading="lazy" alt="A Desert Cubs coach demonstrates the bowling action with a junior player">
+        <div>
+            <h2 id="journey-title">Find the right programme</h2>
+            {% for name,description,path,action in [
+              ('Beginners','New to cricket? Learn to hold the bat, bowl and catch. All five centres list beginner sessions.','#weekly-schedule','See sessions'),
+              ('Junior squads','Build technique and match awareness with your age group. Check the exact group listed for each day.','#weekly-schedule','Compare groups'),
+              ('Competitive cricket','Players ready for matches can develop tactics through academy leagues and ECB competition. Ask your centre about squad selection.','/tournaments','Explore competitions'),
+              ('Girls’ cricket','Develop skills and match experience. SES lists a girls’ session. Ask the girls’ coaching team about placement.','/girls-cricket','Meet the team'),
+              ('Individual & small groups','Focus on a skill with more direct feedback. SES, SIS and DIS list individual and small group coaching.','#weekly-schedule','Check times'),
+              ('Specialist coaching','For players refining their game, explore technical masterclasses and player analysis. Contact your centre about availability.','/events#masterclasses','View masterclasses'),
+              ('Holiday camps','School holiday programmes combine skills and games. See the past summer programme and ask about future dates.','/summer-camp','Explore camps')
+            ] %}
+            <details {{ 'open' if loop.first }}>
+                <summary>{{ name }}</summary>
+                <p>{{ description }}</p>
+                <a href="{{ path }}">{{ action }} →</a>
+                <a href="https://wa.me/971588274266?text={{ ('Please tell me about ' ~ name)|urlencode }}" data-track-event="whatsapp_click" data-track-label="Programme enquiry">Enquire on WhatsApp ↗</a>
+            </details>
+            {% endfor %}
         </div>
     </section>
 
-    <section class="dc-section dc-players" id="player-pathway" aria-labelledby="players-title">
-        <div class="dc-wrap">
-            <div class="dc-section-head dc-section-head-dark">
-                <p class="dc-eyebrow">A proud moment for the academy</p>
-                <h2 id="players-title">From Cubs to<br><span>the world stage.</span></h2>
-                <p class="dc-body">Every player’s journey is different. These stories show where commitment, opportunity and a love of cricket can lead.</p>
+    <section class="chapter bases" id="locations">
+        <h2 id="branches">Find your centre</h2>
+        {% for centre in weekly_schedule %}
+        {% set branch = branches|selectattr('id','equalto',centre.branch_id)|first %}
+        <article>
+            <img loading="lazy" width="420" height="236" src="/static/img/homepage/centre-{{ branch.id }}.webp" alt="{{ branch.name }} training ground">
+            <div><small>{{ centre.area }}</small>
+                <h3><a href="/locations/{{ branch.id }}">{{ centre.name }} ({{ centre.id }})</a></h3>
+                <p>{{ branch.facilities[:2]|join(' · ') }}</p>
+                {% set types = [] %}
+                {% for day in centre.days %}{% for session in day.sessions %}
+                    {% set kind = session.programme.partition(' · ')[0] %}
+                    {% if kind not in types %}{% set _ = types.append(kind) %}{% endif %}
+                {% endfor %}{% endfor %}
+                <p>{{ types|join(' · ') }}</p>
             </div>
-            <article class="dc-national-feature">
-                <div class="dc-national-portraits">
-                    <a href="/legends/mohammed-nafees" class="dc-national-player">
-                        <img src="{{ url_for('static', filename='img/homepage/mohammed-nafees.webp') }}" alt="Mohammed Nafees, selected for the UAE U19 National Team" width="700" height="812" loading="lazy">
-                        <span><strong>Mohammed Nafees</strong><small>UAE U19 National Team</small></span>
-                    </a>
-                    <a href="/legends/jordan-alvares" class="dc-national-player">
-                        <img src="{{ url_for('static', filename='img/homepage/jordan-alvares.webp') }}" alt="Jordan Alvares, selected for the UAE U19 National Team" width="700" height="812" loading="lazy">
-                        <span><strong>Jordan Alvares</strong><small>UAE U19 National Team</small></span>
-                    </a>
-                </div>
-                <div class="dc-national-copy">
-                    <p class="dc-eyebrow">U19 Asia Cup 2026 · Oman</p>
-                    <h3>Two Desert Cubs stars.<br><span>One national honour.</span></h3>
-                    <p>Congratulations to Mohammed Nafees and Jordan Alvares on their selection to represent the UAE U19 National Team at the U19 Asia Cup 2026 in Oman.</p>
-                    <div class="dc-national-links"><a href="/legends/mohammed-nafees">Meet Mohammed <span aria-hidden="true">↗</span></a><a href="/legends/jordan-alvares">Meet Jordan <span aria-hidden="true">↗</span></a></div>
-                    <p class="dc-national-note">Their earlier age-group achievements remain part of the journey. Read each player profile for verified career milestones.</p>
-                </div>
-            </article>
-            <div class="dc-player-grid">
-                <article class="dc-player-card dc-player-feature">
-                    <a href="/legends/macneil-noronha" class="dc-player-image dc-macneil-image">
-                        <img src="{{ url_for('static', filename='img/macneil-noronha/macneil-main.webp') }}" alt="Macneil Hadley Noronha batting" width="812" height="456" loading="lazy">
-                        <span class="dc-image-label">Desert Cubs alumnus · Chennai Super Kings</span>
-                    </a>
-                    <div class="dc-player-copy"><p class="dc-eyebrow">A landmark moment</p><h3>Macneil Hadley Noronha</h3><p>Desert Cubs alumnus selected by Chennai Super Kings as a replacement player in IPL 2026.</p><a class="dc-text-link" href="/legends/macneil-noronha">Read Macneil’s story <span aria-hidden="true">→</span></a></div>
-                </article>
+            <div class="base-links">
+                <a href="/?centre={{ centre.id }}#weekly-schedule" data-track-event="schedule_view" data-track-label="{{ centre.id }}" aria-label="View schedule · {{ centre.name }}">View schedule</a>
+                <a href="/locations/{{ branch.id }}" aria-label="Centre details · {{ centre.name }}">Centre details</a>
+                <a href="{{ branch.map_url }}" aria-label="Directions · {{ centre.name }}">Directions ↗</a>
+                <a href="https://wa.me/971588274266?text={{ ('Please advise on coaching at ' ~ centre.name)|urlencode }}" data-track-event="whatsapp_click" data-track-label="{{ centre.id }}" aria-label="Enquire about {{ centre.name }}">Enquire ↗</a>
             </div>
-            <a class="dc-alumna" href="/girls-cricket">
-                <img loading="lazy" src="/static/img/player_esha.webp" width="92" height="108" alt="Esha Oza">
-                <span>UAE Women’s Cricket Captain<strong>Esha Oza</strong></span>
-                <b>Girls’ cricket ↗</b>
-            </a>
-            <section class="dc-global-pathway" aria-labelledby="global-pathway-title">
-                <div class="dc-global-copy">
-                    <p class="dc-eyebrow">Desert Cubs Global Cricket Pathway</p>
-                    <h2 id="global-pathway-title" class="dc-global-name">Winston Weeks</h2>
-                    <p class="dc-global-role"><strong>Global Consultant</strong><span>| Desert Cubs Cricket Academy UAE</span></p>
-                    <h3 class="dc-global-supporting-title">Local talent.<br><span>Global opportunities.</span></h3>
-                    <div class="dc-global-intro">
-                        <p>Winston Weeks brings extensive international cricket experience, having played in England, Zimbabwe and his native Barbados.</p>
-                        <p>Throughout his cricketing journey, he has supported emerging young cricketers in identifying opportunities to develop their careers in England and other parts of the world.</p>
-                        <p>As Global Consultant to Desert Cubs Cricket Academy UAE, Winston is helping strengthen connections with county cricket organisations, international clubs and the wider cricketing community.</p>
-                        <p>His role focuses on identifying promising Desert Cubs players, developing global pathways and connecting emerging talent with appropriate opportunities for international exposure.</p>
-                    </div>
-                    <ol class="dc-pathway-steps" aria-label="Desert Cubs player development pathway">
-                        <li><span class="dc-step-number">01</span><span class="dc-step-label">Grassroots</span></li>
-                        <li><span class="dc-step-number">02</span><span class="dc-step-label">Academy Development</span></li>
-                        <li><span class="dc-step-number">03</span><span class="dc-step-label">Competitive Cricket</span></li>
-                        <li><span class="dc-step-number">04</span><span class="dc-step-label">National Recognition</span></li>
-                        <li><span class="dc-step-number">05</span><span class="dc-step-label">Global Opportunities</span></li>
-                    </ol>
-                    <p class="dc-global-disclaimer">A supported pathway for development and exposure; progression and selection are not guaranteed.</p>
+        </article>
+        {% endfor %}
+    </section>
+    {% include 'partials/timetable.html' %}
+
+    <section class="pathway" id="player-pathway">
+        <div class="chapter">
+            <h2 id="players-title">From Cubs to the world stage</h2>
+            <div class="dc-national-feature">
+                {% include 'partials/athletes.html' %}
+            </div>
+            <details><summary>Two Desert Cubs stars. One national honour.</summary>
+                <p>Congratulations to Mohammed Nafees and Jordan Alvares on their selection to represent the UAE at the U19 Asia Cup 2026 in Oman.</p>
+            </details>
+            <section class="dc-global-pathway">
+                <div>
+                    <p class="label">Global Consultant</p>
+                    <h2 id="global-pathway-title">Winston Weeks</h2>
+                    <p>Winston played cricket in England, Zimbabwe and his native Barbados. He helps emerging players explore opportunities with county and international clubs. Progression and selection are not guaranteed.</p>
+                    <a href="/legends">Explore player journeys →</a>
                 </div>
-                <div class="dc-global-video-wrap">
-                    <p>An introduction to Mohammed Nafees’s UK cricket pathway and international opportunities.</p>
                     <button class="dc-global-video dc-play-card" type="button"
                             data-video-src="{{ url_for('static', filename='video/homepage/winston-weeks-nafees-pathway-v2.mp4') }}"
                             data-video-title="Winston Weeks and Mohammed Nafees: Global Cricket Pathways"
@@ -180,27 +142,12 @@
                         <span class="dc-play-icon" aria-hidden="true">▶</span>
                         <span class="dc-video-duration">Winston Weeks with Mohammed Nafees</span>
                     </button>
-                </div>
             </section>
-            <p class="dc-player-more"><a class="dc-button dc-button-light" href="/legends">Explore all player stories <span aria-hidden="true">→</span></a></p>
         </div>
     </section>
-
-    <section class="dc-section dc-life" id="academy-life" aria-labelledby="life-title">
-        <div class="dc-wrap">
-            <div class="dc-section-head dc-section-head-dark dc-life-heading">
-                <p class="dc-eyebrow">More than a net session</p>
-                <h2 id="life-title">Inside <span>Desert Cubs.</span></h2>
-                <p class="dc-body">Skill work, match preparation, fitness and the friendships that grow around the game.</p>
-            </div>
-            <div class="dc-life-layout">
-                <figure class="dc-coaching-photo dc-coaching-photo-tall"><img src="{{ url_for('static', filename='img/homepage/coaching-01.webp') }}" alt="A Desert Cubs coach gives an individual batting lesson" width="1200" height="1800" loading="lazy"><figcaption>One-to-one coaching, built around the player.</figcaption></figure>
-                <div class="dc-life-main">
-                    <div class="dc-life-photo-pair">
-                    <figure class="dc-coaching-photo"><img src="{{ url_for('static', filename='img/homepage/coaching-03.webp') }}" alt="A Desert Cubs player working on batting technique with a coach" width="1200" height="1800" loading="lazy"><figcaption>Building technique through focused practice.</figcaption></figure>
-                    <figure class="dc-coaching-photo"><img src="{{ url_for('static', filename='img/homepage/coaching-04.webp') }}" alt="A Desert Cubs coach guiding a young batter during practice" width="1200" height="1800" loading="lazy"><figcaption>Personal coaching, player by player.</figcaption></figure>
-                    </div>
-                    <div class="dc-life-video-grid">
+    <section class="chapter club" id="academy-life">
+        <h2 id="life-title">Inside Desert Cubs</h2>
+        <div class="film-row">
                         {% for video in academy_videos %}
                         <article class="dc-video-card">
                             <button class="dc-play-card" type="button" data-video-src="{{ url_for('static', filename='video/homepage/' + video.file + '.mp4') }}" data-video-title="{{ video.title }}" aria-label="Play {{ video.title }}">
@@ -208,66 +155,25 @@
                             </button><div class="dc-video-caption"><span>{{ video.category }}</span><h3>{{ video.title }}</h3></div>
                         </article>
                         {% endfor %}
-                    </div>
-                </div>
-            </div>
-            <p class="dc-section-footnote">Videos play only when selected. Playback includes the original audio.</p>
-        </div>
-    </section>
-
-    <section class="dc-section grounds" id="locations">
-        <div class="dc-wrap" id="branches">
-            <p class="dc-eyebrow">Dubai &amp; Sharjah · Five active centres</p>
-            <h2>Find your home ground.</h2>
-            {% for centre in weekly_schedule %}
-            {% set branch = branches|selectattr('id','equalto',centre.branch_id)|first %}
-            <article>
-                <img loading="lazy" width="160" height="90" src="/static/img/{{ branch.img }}" alt="{{ branch.name }} training ground">
-                <div><small>{{ centre.id }} / {{ centre.area }}</small>
-                    <h3><a href="/locations/{{ branch.id }}">{{ branch.name }} ↗</a></h3>
-                </div>
-                <a href="{{ branch.map_url }}" aria-label="Directions to {{ centre.name }}">Directions ↗</a>
-                <a href="/?centre={{ centre.id }}#weekly-schedule" aria-label="{{ centre.name }} schedule">Schedule ↓</a>
+            <article id="joe-burns" class="dc-video-card">
+                <button class="dc-play-card" type="button" data-video-src="{{ url_for('static', filename='video/homepage/joe-burns-invitation.mp4') }}" data-video-title="Joe Burns invitation" aria-label="Play Joe Burns’s invitation"><img src="{{ url_for('static', filename='img/homepage/joe-burns-invitation-poster.jpg') }}" alt="Former Australian international cricketer Joe Burns in Desert Cubs kit" width="720" height="900" loading="lazy"><span class="dc-play-icon" aria-hidden="true">▶</span><span class="dc-video-duration">A personal message</span></button>
+                <h3 id="joe-title">Joe Burns’s invitation</h3><p>A personal message from the former Australia international.</p>
             </article>
+        </div>
+        <details><summary>Training gallery and masterclasses</summary>
+            <div class="training-stills">
+            {% for image in ['coaching-01','coaching-03','coaching-04','cricket-coaching-2026-10-v2','girls-cricket'] %}
+                <img loading="lazy" src="/static/img/homepage/{{ image }}.webp" alt="{{ 'Desert Cubs girls’ team' if loop.last else 'Desert Cubs batting practice with a coach' }}">
             {% endfor %}
+            </div>
+            <a href="/events#masterclasses">Explore visiting cricketers and masterclasses →</a>
+        </details>
+        <div class="impact">
+            <img loading="lazy" src="/static/img/homepage/ecb-capping-group-2026-960.webp" srcset="/static/img/homepage/ecb-capping-group-2026-960.webp 960w, /static/img/homepage/ecb-capping-group-2026-1600.webp 1600w" sizes="(min-width:760px) 45vw,90vw" width="960" height="557" alt="Desert Cubs ECB capping ceremony, 27 September 2026">
+            <div><h3><strong>17</strong> ECB league teams</h3><p><strong>220+</strong> Players at the 2026/27 capping ceremony</p>
+                <a href="/tournaments">View tournaments →</a></div>
         </div>
     </section>
-
-    <section class="dc-section dc-schedule" id="weekly-schedule" aria-labelledby="schedule-title">
-        <div class="dc-wrap">
-            <div class="dc-section-head dc-section-head-dark">
-                <p class="dc-eyebrow">Find your training time</p>
-                <h2 id="schedule-title">A week of cricket.<br><span>Five places to play.</span></h2>
-                <p class="dc-body">The 2026/27 season began 05 September 2026. Choose a centre to compare training days and age groups.</p>
-            </div>
-            <div class="dc-centre-tabs" role="tablist" aria-label="Choose a training centre">
-                {% set requested = request.args.get('centre', '')|upper %}
-                {% set selected = requested if requested in weekly_schedule|map(attribute='id') else weekly_schedule[0].id %}
-                {% for centre in weekly_schedule %}
-                <button class="dc-centre-tab" type="button" role="tab" id="tab-{{ centre.id }}" aria-controls="schedule-{{ centre.id }}" aria-selected="{{ 'true' if centre.id == selected else 'false' }}" tabindex="{{ '0' if centre.id == selected else '-1' }}" data-centre-tab="{{ centre.id }}">{{ centre.id }}<span>{{ centre.name }}</span></button>
-                {% endfor %}
-            </div>
-            {% for centre in weekly_schedule %}
-            <section class="dc-schedule-panel" id="schedule-{{ centre.id }}" role="tabpanel" aria-labelledby="tab-{{ centre.id }}" data-centre="{{ centre.id }}" {% if centre.id != selected %}hidden{% endif %}>
-                <div class="dc-schedule-heading"><div><p class="dc-eyebrow">{{ centre.id }} · {{ centre.area }}</p><h3>{{ centre.name }}</h3></div><a class="dc-button dc-button-gold" href="/locations/{{ centre.branch_id }}">Centre details <span aria-hidden="true">↗</span></a></div>
-                <div class="dc-day-grid">
-                    {% for day in centre.days %}
-                    <article class="dc-day-card{% if not day.sessions %} dc-day-closed{% endif %}">
-                        <h4>{{ day.name }}</h4>
-                        {% if day.sessions %}
-                        {% for session in day.sessions %}<div class="dc-session"><strong>{{ session.time }}</strong><span>{{ session.programme }}</span></div>{% endfor %}
-                        {% else %}<p class="dc-closed-label">Closed</p>{% endif %}
-                    </article>
-                    {% endfor %}
-                </div>
-                {% if centre.id == 'DIS' %}<p class="dc-schedule-note"><strong>Schedule note:</strong> The DIS timetable lists overlapping Saturday and Sunday sessions from 4:00–6:00 PM and 4:30–6:30 PM. Please check with the centre which session your child should attend.</p>{% endif %}
-                <div class="dc-schedule-contact"><span>Questions about a session?</span><a href="https://wa.me/971588274266?text={{ ('Hi Desert Cubs, I have a question about training at ' + centre.name)|urlencode }}" target="_blank" rel="noopener" data-track-event="whatsapp_click" data-track-label="Schedule {{ centre.id }}">Ask about {{ centre.id }} on WhatsApp <span aria-hidden="true">↗</span></a></div>
-            </section>
-            {% endfor %}
-            <p class="dc-section-footnote">Schedule transcribed from the supplied weekly training reference · Last updated: 31 October 2026.</p>
-        </div>
-    </section>
-
     <section class="tour-spread">
         <picture>
             <source media="(max-width:700px)" srcset="/static/img/DC_UK_2026/hero-mobile.webp">
@@ -279,75 +185,25 @@
             <a href="/tours#global-academy-t20-2027">Colombo · 26 March – 4 April 2027 ↗</a>
         </div>
     </section>
-
-    <section class="dc-section dc-international" id="international-connections" aria-labelledby="international-title">
-        <div class="dc-wrap dc-international-layout">
-            <div class="dc-section-head">
-                <p class="dc-eyebrow">Learning from the game’s greats</p>
-                <h2 id="international-title">Learn from<br><span>the greats.</span></h2>
-                <p class="dc-body">International cricketers have visited Desert Cubs for masterclasses, coaching sessions and time with our players.</p>
-                <a class="dc-text-link" href="/events">See masterclasses and events <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="dc-masters">
-                {% for master in master_classes %}
-                <article class="dc-master-card">
-                    <img src="{{ url_for('static', filename='img/' + master.folder + '/' + master.prefix + '1.webp') }}" alt="{{ master.legend }} at a Desert Cubs {{ master.type|lower }}" width="480" height="320" loading="lazy">
-                    <div><span>{{ master.date }} · {{ master.type }}</span><h3>{{ master.legend }}</h3><p>{{ master.desc }}</p></div>
-                </article>
-                {% endfor %}
-            </div>
-        </div>
-    </section>
-
-    <section class="dc-section dc-joe" id="joe-burns" aria-labelledby="joe-title">
-        <div class="dc-wrap dc-joe-layout">
-            <div class="dc-joe-poster dc-video-card">
-                <button class="dc-play-card" type="button" data-video-src="{{ url_for('static', filename='video/homepage/joe-burns-invitation.mp4') }}" data-video-title="Joe Burns invitation" aria-label="Play Joe Burns’s invitation"><img src="{{ url_for('static', filename='img/homepage/joe-burns-invitation-poster.jpg') }}" alt="Former Australian international cricketer Joe Burns in Desert Cubs kit" width="720" height="900" loading="lazy"><span class="dc-play-icon" aria-hidden="true">▶</span><span class="dc-video-duration">A personal message</span></button>
-            </div>
-            <div class="dc-joe-copy"><p class="dc-eyebrow">A message for our cricket community</p><h2 id="joe-title">An invitation from<br><span>Joe Burns.</span></h2><p>Former Australia international Joe Burns shares a personal invitation with the Desert Cubs community. Watch his message in his own words.</p><button class="dc-button dc-button-gold dc-inline-play" type="button" data-video-src="{{ url_for('static', filename='video/homepage/joe-burns-invitation.mp4') }}" data-video-title="Joe Burns invitation">Play Joe’s message <span aria-hidden="true">▶</span></button><p class="dc-section-footnote">A personal appearance; no partnership or coaching appointment is implied.</p></div>
-        </div>
-    </section>
-
-    <section class="dc-section dc-testimonials" id="video-testimonials" aria-labelledby="testimonials-title">
-        <div class="dc-wrap">
-            <div class="dc-section-head">
-                <p class="dc-eyebrow">Hear it from the people who know</p>
-                <h2 id="testimonials-title">Real families.<br><span>Real experiences.</span></h2>
-                <p class="dc-body">Parents and players share their own experiences of life at Desert Cubs.</p>
-            </div>
-            <div class="dc-testimonial-grid">
+    <section class="chapter voices" id="video-testimonials">
+        <h2 id="testimonials-title">Parents and players</h2>
+        <div class="voices-grid">
                 {% for video in testimonial_videos %}
                 <article class="dc-testimonial-card dc-video-card">
                     <button class="dc-play-card" type="button" data-video-src="{{ url_for('static', filename='video/homepage/' + video.file + '.mp4') }}" data-video-title="{{ video.title }}" aria-label="Play {{ video.title }}"><img src="{{ url_for('static', filename='img/homepage/' + video.file + '-poster.jpg') }}" alt="" width="720" height="900" loading="lazy"><span class="dc-play-icon" aria-hidden="true">▶</span></button>
-                    <div><p class="dc-eyebrow">{{ video.category }}</p><h3>{{ video.title }}</h3><p>Hear their perspective in the original recording.</p></div>
+                    <div><p class="dc-eyebrow">{{ video.category }}</p><h3>{{ video.title }}</h3><p>Play the full interview.</p></div>
                 </article>
                 {% endfor %}
-            </div>
+                    <blockquote><p>“The coaches taught our sons discipline, sportsmanship, and the mental resilience needed to succeed on and off the field. Both boys were given the opportunity to captain the Under 11 team — and in 2023 we toured the UK together as a family. Memories that will stay with them for a lifetime.”</p><footer><strong>Shivanthi &amp; Malinda Perera</strong><span>Parents of Shenul &amp; Denith · SES Centre</span></footer></blockquote>
+        </div>
             <details class="dc-written-reviews">
                 <summary>More from Desert Cubs families</summary>
                 <div class="dc-written-review-grid">
-                    <blockquote><p>“The coaches taught our sons discipline, sportsmanship, and the mental resilience needed to succeed on and off the field. Both boys were given the opportunity to captain the Under 11 team — and in 2023 we toured the UK together as a family. Memories that will stay with them for a lifetime.”</p><footer><strong>Shivanthi &amp; Malinda Perera</strong><span>Parents of Shenul &amp; Denith · SES Centre</span></footer></blockquote>
                     <blockquote><p>“Since Saaketh enrolled in 2021, his growth as a cricketer has been phenomenal — not just in skill but in fitness and mental strength. DCCA’s overseas tours to South Africa, UK, and Australia gave him exposure no classroom could ever provide. We strongly believe his cricketing future is in safe hands.”</p><footer><strong>Sudhir &amp; Sowmya Mohandas</strong><span>Parents of Saaketh · SES Centre</span></footer></blockquote>
                     <blockquote><p>“Since 2014, Desert Cubs has been an institution that makes learning fun. The MasterClasses with Jonty Rhodes, Chaminda Vaas, and Rumesh Ratnayake gave Akshat advanced-level insights money cannot buy. The coaches are not just technically brilliant — their calmness and humility have made him a better person.”</p><footer><strong>Amitabh Ranjan &amp; Swati Vats</strong><span>Parents of Akshat Rai · SES Centre</span></footer></blockquote>
                 </div>
             </details>
-        </div>
     </section>
-
-    <section class="dc-section dc-faq" id="faq" aria-labelledby="faq-title">
-        <div class="dc-wrap">
-            <div class="dc-section-head">
-                <p class="dc-eyebrow">For cricket families</p>
-                <h2 id="faq-title">A few things<br><span>you may be wondering.</span></h2>
-            </div>
-            <div class="dc-faq-list">
-                {% for item in questions %}
-                <details><summary>{{ item.question }}</summary><p>{{ item.answer|safe }}</p></details>
-                {% endfor %}
-            </div>
-        </div>
-    </section>
-
     <section class="dc-section dc-blog" aria-labelledby="blog-title">
         <div class="dc-wrap dc-blog-layout"><div><p class="dc-eyebrow">From the boundary line</p><h2 id="blog-title">Latest from the Cubs.</h2><p class="dc-body">Read the latest from Desert Cubs players, coaches, tours and competitions.</p></div><a class="dc-button dc-button-light" href="/blog">Explore cricket insights <span aria-hidden="true">→</span></a></div>
         <div class="dc-wrap news-spread">
@@ -360,13 +216,39 @@
         </div>
     </section>
 
+    <section class="chapter guests" id="international-connections">
+        <h2 id="international-title">Masterclass archive</h2>
+        <div class="guests-list">
+                {% for master in master_classes %}
+                <article class="dc-master-card">
+                    <img src="{{ url_for('static', filename='img/' + master.folder + '/' + master.prefix + '1.webp') }}" alt="{{ master.legend }} at a Desert Cubs {{ master.type|lower }}" width="480" height="320" loading="lazy">
+                    <div><span>{{ master.date }} · {{ master.type }}</span><h3>{{ master.legend }}</h3><p>{{ master.desc }}</p></div>
+                </article>
+                {% endfor %}
+        </div>
+        <a href="/events">View all events →</a>
+    </section>
+    <section class="dc-section dc-faq" id="faq" aria-labelledby="faq-title">
+        <div class="dc-wrap">
+            <div class="dc-section-head">
+                <p class="dc-eyebrow">For cricket families</p>
+                <h2 id="faq-title">Frequently asked questions</h2>
+            </div>
+            <div class="dc-faq-list">
+                {% for item in questions %}
+                <details><summary>{{ item.question }}</summary><p>{{ item.answer|safe }}</p></details>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
     <section class="dc-section dc-closing" id="join-legacy" aria-labelledby="closing-title">
-        <div class="dc-wrap dc-closing-inner"><p class="dc-eyebrow">Your next chapter starts here</p><h2 id="closing-title">Your story<br><span>starts here.</span></h2><p>Join the Desert Cubs community and find a training centre in Dubai or Sharjah.</p><div class="dc-actions"><a class="dc-button dc-button-gold" href="{{ season_registration_url }}" target="_blank" rel="noopener" data-track-event="season_register_click" data-track-label="Homepage closing CTA">Register now <span aria-hidden="true">↗</span></a><a class="dc-button dc-button-outline" href="#locations">Find a centre</a><a class="dc-button dc-button-outline" href="https://wa.me/971588274266?text=Hi%20Desert%20Cubs%2C%20I%27d%20like%20to%20know%20about%20cricket%20training." target="_blank" rel="noopener" data-track-event="whatsapp_click" data-track-label="Homepage closing CTA">Ask us on WhatsApp <span aria-hidden="true">↗</span></a></div></div>
+        <div class="dc-wrap dc-closing-inner"><h2 id="closing-title">Your story <span>starts here.</span></h2><p>Join the Desert Cubs community and find a training centre in Dubai or Sharjah.</p><div class="dc-actions"><a class="dc-button dc-button-gold" href="{{ season_registration_url }}" target="_blank" rel="noopener" data-track-event="season_register_click" data-track-label="Homepage closing CTA">Register now <span aria-hidden="true">↗</span></a><a class="dc-button dc-button-outline" href="#locations">Find a centre</a><a class="dc-button dc-button-outline" href="https://wa.me/971588274266?text=Hi%20Desert%20Cubs%2C%20I%27d%20like%20to%20know%20about%20cricket%20training." target="_blank" rel="noopener" data-track-event="whatsapp_click" data-track-label="Homepage closing CTA">Ask us on WhatsApp <span aria-hidden="true">↗</span></a></div></div>
     </section>
 
     <div class="dc-video-overlay" id="dcVideoOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="dcVideoTitle">
         <div class="dc-video-dialog"><button class="dc-video-close" type="button" aria-label="Close video">×</button><video id="dcVideoPlayer" controls playsinline preload="none"></video><h2 id="dcVideoTitle" class="dc-video-dialog-title"></h2></div>
     </div>
 </div>
-<script src="{{ url_for('static', filename='js/homepage.js') }}?v=2027" defer></script>
+<script src="{{ url_for('static', filename='js/homepage.js') }}?v=jan27" defer></script>
 {% endblock %}

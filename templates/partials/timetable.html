@@ -1,0 +1,57 @@
+    <section class="dc-section dc-schedule fixtures" id="weekly-schedule" aria-labelledby="schedule-title">
+        <div class="dc-wrap">
+            <div class="dc-section-head dc-section-head-dark">
+                <p class="dc-eyebrow">Find your training time</p>
+                <h2 id="schedule-title">Weekly training timetable</h2>
+                <p class="dc-body">The 2026/27 season began 05 September 2026. Choose a centre to compare training days and age groups.</p>
+            </div>
+            <div class="filters">
+                <label>Coaching
+                    <select id="session-filter">
+                        <option value="">All sessions</option>
+                        <option>General coaching</option>
+                        <option>Individual and small group coaching</option>
+                    </select>
+                </label>
+                <label>Group as listed
+                    <select id="group-filter">
+                        <option value="">All groups</option>
+                        {% set groups = [] %}
+                        {% for centre in weekly_schedule %}{% for day in centre.days %}{% for session in day.sessions %}
+                        {% set group = session.programme.partition(' · ')[2] %}
+                        {% if group and group not in groups %}{% set _ = groups.append(group) %}{% endif %}
+                        {% endfor %}{% endfor %}{% endfor %}
+                        {% for group in groups|sort %}<option>{{ group }}</option>{% endfor %}
+                    </select>
+                </label>
+                <button type="button" id="clear-filters">Reset filters</button>
+                <p role="status" id="sessions-found"></p>
+            </div>
+            <div class="dc-centre-tabs" role="tablist" aria-label="Choose a training centre">
+                {% set requested = request.args.get('centre', schedule_centre|default(''))|upper %}
+                {% set selected = requested if requested in weekly_schedule|map(attribute='id') else weekly_schedule[0].id %}
+                {% for centre in weekly_schedule %}
+                <button class="dc-centre-tab" type="button" role="tab" id="tab-{{ centre.id }}" aria-controls="schedule-{{ centre.id }}" aria-selected="{{ 'true' if centre.id == selected else 'false' }}" tabindex="{{ '0' if centre.id == selected else '-1' }}" data-centre-tab="{{ centre.id }}">{{ centre.id }}<span>{{ centre.name }}</span></button>
+                {% endfor %}
+            </div>
+            {% for centre in weekly_schedule %}
+            <section class="dc-schedule-panel" id="schedule-{{ centre.id }}" role="tabpanel" aria-labelledby="tab-{{ centre.id }}" data-centre="{{ centre.id }}" {% if centre.id != selected %}hidden{% endif %}>
+                <div class="dc-schedule-heading"><div><p class="dc-eyebrow">{{ centre.id }} · {{ centre.area }}</p><h3>{{ centre.name }}</h3></div><a class="dc-button dc-button-gold" href="/locations/{{ centre.branch_id }}">Centre details <span aria-hidden="true">↗</span></a></div>
+                <div class="dc-day-grid">
+                    {% for day in centre.days %}
+                    <article class="dc-day-card{% if not day.sessions %} dc-day-closed{% endif %}">
+                        <h4>{{ day.name }}</h4>
+                        {% if day.sessions %}
+                        {% for session in day.sessions %}<div class="dc-session" data-programme="{{ session.programme }}"><strong>{{ session.time }}</strong><span>{{ session.programme }}</span></div>{% endfor %}<p class="no-match" hidden>No matching sessions</p>
+                        {% else %}<p class="dc-closed-label">Closed</p>{% endif %}
+                    </article>
+                    {% endfor %}
+                </div>
+                {% if centre.id == 'DIS' %}<p class="dc-schedule-note"><strong>Schedule note:</strong> The DIS timetable lists overlapping Saturday and Sunday sessions from 4:00–6:00 PM and 4:30–6:30 PM. Please check with the centre which session your child should attend.</p>{% endif %}
+                <div class="dc-schedule-contact"><span>Questions about a session?</span><a href="https://wa.me/971588274266?text={{ ('Hi Desert Cubs, I have a question about training at ' + centre.name)|urlencode }}" target="_blank" rel="noopener" data-track-event="whatsapp_click" data-track-label="Schedule {{ centre.id }}">Ask about {{ centre.id }} on WhatsApp <span aria-hidden="true">↗</span></a></div>
+            </section>
+            {% endfor %}
+            <p class="dc-section-footnote">Last updated: 31 October 2026.</p>
+        </div>
+    </section>
+<script defer src="/static/js/timetable.js"></script>

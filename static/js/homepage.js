@@ -1,47 +1,4 @@
 (() => {
-    const tabs = Array.from(document.querySelectorAll('[data-centre-tab]'));
-    const panels = Array.from(document.querySelectorAll('.dc-schedule-panel[data-centre]'));
-    const today = new Intl.DateTimeFormat("en-GB", {weekday: "long", timeZone: "Asia/Dubai"}).format(new Date());
-    document.querySelectorAll(".dc-day-card h4").forEach(day => {
-        if (day.textContent.trim() === today) day.setAttribute("aria-current", "date");
-    });
-    const requestedCentre = new URLSearchParams(window.location.search).get('centre')?.toUpperCase();
-    const requestedTab = tabs.find((tab) => tab.dataset.centreTab === requestedCentre);
-
-    function selectCentre(tab, moveFocus = false, updateUrl = true) {
-        const centre = tab.dataset.centreTab;
-        tabs.forEach((item) => {
-            const selected = item === tab;
-            item.setAttribute('aria-selected', String(selected));
-            item.tabIndex = selected ? 0 : -1;
-        });
-        panels.forEach((panel) => {
-            panel.hidden = panel.dataset.centre !== centre;
-        });
-        if (updateUrl) {
-            const url = new URL(location.href);
-            url.searchParams.set('centre', centre);
-            url.hash = 'weekly-schedule';
-            history.replaceState(history.state, '', url);
-        }
-        if (moveFocus) tab.focus();
-    }
-
-    tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => selectCentre(tab));
-        tab.addEventListener('keydown', (event) => {
-            let next = index;
-            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
-            else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
-            else if (event.key === 'Home') next = 0;
-            else if (event.key === 'End') next = tabs.length - 1;
-            else return;
-            event.preventDefault();
-            selectCentre(tabs[next], true);
-        });
-    });
-    if (tabs.length) selectCentre(requestedTab || tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0], false, false);
-
     const overlay = document.getElementById('dcVideoOverlay');
     const player = document.getElementById('dcVideoPlayer');
     const title = document.getElementById('dcVideoTitle');
@@ -75,7 +32,7 @@
             player.load();
             close?.focus();
             const playRequest = player.play();
-            if (playRequest && typeof playRequest.catch === 'function') playRequest.catch(() => player.focus());
+            if (playRequest && typeof playRequest.catch === 'function') playRequest.catch(() => { if (!overlay.hidden) player.focus(); });
         });
     });
 

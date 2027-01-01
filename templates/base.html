@@ -115,7 +115,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.min.css') }}">
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=2027">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-refinement.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-refinement.css') }}?v=27b">
 
     <!-- ========== INLINE CRITICAL STYLES ========== -->
     <!-- These guarantee readability even if the external CSS fails to load -->
@@ -362,6 +362,7 @@
     <!-- Per-page extra head (Schema, etc.) -->
     {% block extra_head %}{% endblock %}
     <link rel="stylesheet" href="/static/css/campaign.css?v=2027-1">
+    <link rel="stylesheet" href="/static/css/academy.css?v=1">
     {% if christmas_theme_active %}
     <link id="christmas2026Stylesheet" rel="stylesheet" href="{{ url_for('static', filename='css/christmas-2026.css') }}?v=20261211-2">
     {% endif %}
@@ -459,9 +460,9 @@
                 <picture class="dc-sponsor-logo" aria-label="Main sponsor">
                     <source srcset="{{ url_for('static', filename='img/siraj_logo.webp') }}" type="image/webp">
                     <img src="{{ url_for('static', filename='img/siraj_logo.png') }}"
-                         alt="Siraj Finance — Main Sponsor"
+                         alt="Siraj Finance — Main Sponsor" title="Title sponsor"
                          width="122" height="40"
-                         style="height:40px; width:auto; object-fit:contain; filter:drop-shadow(0 1px 4px rgba(0,0,0,0.4)) brightness(1.05);"
+                         style="height:40px; width:auto; object-fit:contain; "
                          loading="eager" fetchpriority="high">
                 </picture>
             </a>
@@ -469,24 +470,24 @@
             <!-- DESKTOP LINKS -->
             <div class="dc-desktop-links hidden items-center">
                 <div class="dc-nav-primary">
-                    <a href="/" class="nav-link">Home</a>
+                    <a href="/#cricket-journey" class="nav-link">Programmes</a>
                     <a href="/#locations" class="nav-link">Locations</a>
+                    <a href="/#player-pathway" class="nav-link">Player Pathway</a>
                     <a href="/tours" class="nav-link">Tours</a>
-                    <a href="/#player-pathway" class="nav-link">Coaching &amp; Player Pathway</a>
-                    <a href="/blog" class="nav-link">Blog</a>
+                    <a href="/blog" class="nav-link">News</a>
                 <div class="nav-dropdown-wrap">
-                    <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu" aria-label="More links">
+                    <button class="nav-dropdown-btn" aria-expanded="false" aria-controls="nav-more-menu" aria-label="More links">
                         More <i class="fas fa-chevron-down dd-caret" aria-hidden="true"></i>
                     </button>
-                    <div class="nav-dropdown-menu" id="nav-more-menu" role="menu">
-                        <a href="/about" class="nav-dropdown-item" role="menuitem"><i class="fas fa-users" aria-hidden="true"></i> About Desert Cubs</a>
-                        <a href="/#weekly-schedule" class="nav-dropdown-item" role="menuitem"><i class="fas fa-calendar-week" aria-hidden="true"></i> Weekly Timetable</a>
-                        <a href="/tournaments" class="nav-dropdown-item" role="menuitem"><i class="fas fa-trophy" aria-hidden="true"></i> Tournaments</a>
-                        <a href="/legends" class="nav-dropdown-item" role="menuitem"><i class="fas fa-medal" aria-hidden="true"></i> Legends</a>
-                        <a href="/girls-cricket" class="nav-dropdown-item" role="menuitem"><i class="fas fa-heart" aria-hidden="true"></i> Girls Cricket</a>
-                        <a href="/events#masterclasses" class="nav-dropdown-item" role="menuitem"><i class="fas fa-star" aria-hidden="true"></i> Masterclasses</a>
-                        <a href="/events" class="nav-dropdown-item" role="menuitem"><i class="fas fa-calendar-days" aria-hidden="true"></i> Events</a>
-                        <a href="/homelands" class="nav-dropdown-item" role="menuitem"><i class="fas fa-building" aria-hidden="true"></i> Homelands</a>
+                    <div class="nav-dropdown-menu" id="nav-more-menu">
+                        <a href="/about" class="nav-dropdown-item"><i class="fas fa-users" aria-hidden="true"></i> About Desert Cubs</a>
+                        <a href="/#weekly-schedule" class="nav-dropdown-item"><i class="fas fa-calendar-week" aria-hidden="true"></i> Weekly Timetable</a>
+                        <a href="/tournaments" class="nav-dropdown-item"><i class="fas fa-trophy" aria-hidden="true"></i> Tournaments</a>
+                        <a href="/legends" class="nav-dropdown-item"><i class="fas fa-medal" aria-hidden="true"></i> Legends</a>
+                        <a href="/girls-cricket" class="nav-dropdown-item"><i class="fas fa-heart" aria-hidden="true"></i> Girls Cricket</a>
+                        <a href="/events#masterclasses" class="nav-dropdown-item"><i class="fas fa-star" aria-hidden="true"></i> Masterclasses</a>
+                        <a href="/events" class="nav-dropdown-item"><i class="fas fa-calendar-days" aria-hidden="true"></i> Events</a>
+                        <a href="/homelands" class="nav-dropdown-item"><i class="fas fa-building" aria-hidden="true"></i> Homelands</a>
                     </div>
                 </div>
                 </div>
@@ -507,7 +508,9 @@
                 </div>
             </div>
 
-            <!-- MOBILE HAMBURGER -->
+            <a class="quick-join" href="{{ season_registration_url }}"
+               data-track-event="{{ 'start_ses_lead' if meta is defined and meta.ses_page else 'season_register_click' }}"
+               data-track-label="Compact header">{{ 'Enquire' if meta is defined and meta.ses_page else 'Register' }}</a>
             <button id="mobileMenuBtn" class="dc-mobile-toggle p-2" aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false"
                     style="color:#ffffff; background:none; border:none; cursor:pointer;">
                 <i id="menuIcon" class="fas fa-bars" style="font-size:1.5rem;"></i>
@@ -521,11 +524,11 @@
         <div class="px-4 py-3 space-y-1">
             <!-- Each mobile link: dark bg → white text, gold icon -->
             {% for href, icon, label in [
-                ('/', 'fa-home', 'Home'),
+                ('/#cricket-journey', 'fa-home', 'Programmes'),
                 ('/#locations', 'fa-map-marker-alt', 'Locations'),
+                ('/#player-pathway', 'fa-person-running', 'Player Pathway'),
                 ('/tours', 'fa-plane', 'Tours'),
-                ('/#player-pathway', 'fa-person-running', 'Coaching & Player Pathway'),
-                ('/blog', 'fa-newspaper', 'Blog'),
+                ('/blog', 'fa-newspaper', 'News'),
             ] %}
             <a href="{{ href }}"
                style="display:flex; align-items:center; gap:12px; padding:11px 14px;
@@ -610,7 +613,7 @@
 <!-- ============================================================
      PARTNERS & SPONSORS SECTION
 ============================================================= -->
-<section style="background:#ffffff; border-top:2px solid #e5e7eb; padding:56px 0 40px;">
+<section class="sponsor-directory" style="background:#ffffff;border-top:1px solid #e5e7eb">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Section heading -->
@@ -623,34 +626,9 @@
             <div class="gold-bar" style="margin:10px auto 0;"></div>
         </div>
 
-        <!-- SCROLLING LOGO MARQUEE -->
-        <div style="overflow:hidden; position:relative; margin-bottom:32px;">
-            <!-- Fade edges left -->
-            <div style="position:absolute; left:0; top:0; bottom:0; width:70px; z-index:2;
-                        background:linear-gradient(to right, #ffffff, transparent); pointer-events:none;"></div>
-            <!-- Fade edges right -->
-            <div style="position:absolute; right:0; top:0; bottom:0; width:70px; z-index:2;
-                        background:linear-gradient(to left, #ffffff, transparent); pointer-events:none;"></div>
-
-            <div class="marquee-track">
+        <div class="partners">
+            <div class="partner-grid">
                 {% set sponsors = [
-                    {'file': 'consistent.webp',         'name': 'Consistent'},
-                    {'file': 'dubai-library.webp',      'name': 'Dubai Library'},
-                    {'file': 'gridmate.webp',           'name': 'Gridmate'},
-                    {'file': 'home-centre.webp',        'name': 'Home Centre'},
-                    {'file': 'homelands.webp',          'name': 'Homelands'},
-                    {'file': 'k-and-h.webp',            'name': 'K & H'},
-                    {'file': 'media-group.webp',        'name': 'Media Group'},
-                    {'file': 'musafir.webp',            'name': 'Musafir'},
-                    {'file': 'nets.webp',               'name': 'Nets'},
-                    {'file': 'new-world-trading.webp',  'name': 'New World Trading'},
-                    {'file': 'owl-logo.webp',           'name': 'OWL'},
-                    {'file': 'siraj-logo.webp',         'name': 'Siraj Finance'},
-                    {'file': 'sis-pitches.webp',        'name': 'SIS Pitches'},
-                    {'file': 'aru-logo.webp',           'name': 'Aru'},
-                    {'file': 'ddf.webp',                'name': 'Dubai Duty Free'},
-                    {'file': 'pay10.webp',              'name': 'Pay10'},
-                    {'file': 'slay.webp',               'name': 'SLAY'},
                     {'file': 'consistent.webp',         'name': 'Consistent'},
                     {'file': 'dubai-library.webp',      'name': 'Dubai Library'},
                     {'file': 'gridmate.webp',           'name': 'Gridmate'},
@@ -754,7 +732,7 @@
 
         <!-- Sponsor CTA -->
         <p style="text-align:center; font-family:'Nunito',sans-serif; font-size:0.78rem;
-                  color:#94a3b8; font-weight:600;">
+                  color:#475569; font-weight:600;">
             Become a sponsor →
             <a href="mailto:admin@desertcubs.com" style="color:#003399; font-weight:900; text-decoration:none;" onmouseover="this.style.color='#e6b800'" onmouseout="this.style.color='#003399'">
                 admin@desertcubs.com
@@ -819,7 +797,10 @@
                 <ul style="list-style:none; padding:0; margin:0;">
                     {% for href, label in [
                         ('/', 'Home'),
-                        ('/#branches', 'Our Locations'),
+                        ('/#cricket-journey', 'Programmes'),
+                        ('/#locations', 'Our Locations'),
+                        ('/#weekly-schedule', 'Weekly timetable'),
+                        ('https://www.desertcubs-admin.app', 'Pay Online'),
                         ('/about', 'About Desert Cubs'),
                         ('/girls-cricket', 'Girls Cricket UAE'),
                         ('/summer-camp', 'Summer Cricket Camp'),
@@ -913,7 +894,7 @@
    class="whatsapp-float"
    data-track-event="whatsapp_click" data-track-label="Floating WhatsApp"
    aria-label="Chat with Desert Cubs on WhatsApp">
-    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="white" stroke-width="2"><path d="M4 20a11.5 11.5 0 1 1 4 4l-6 2Z"/><path fill="white" stroke="none" d="M9 7q-4 3 0 8t9 6q3 0 3-4l-4-2-2 2q-3-1-5-5l2-2-2-3Z"/></svg>
 </a>
 {% endif %}
 
@@ -1047,7 +1028,7 @@ mobileMenuBtn.addEventListener('click', () => {
 mobileMenu.addEventListener('focusout', event => {
     if (event.relatedTarget && !document.getElementById('mainNav').contains(event.relatedTarget)) closeMobileMenu();
 });
-matchMedia('(min-width: 1380px)').addEventListener('change', () => closeMobileMenu());
+matchMedia('(min-width: 1200px)').addEventListener('change', () => closeMobileMenu());
 // Close menu when a link inside it is clicked
 mobileMenu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => closeMobileMenu());
@@ -1171,6 +1152,38 @@ function openModal(src, caption) {
 function closeModal() {
     document.getElementById('photoModal').classList.remove('active');
     document.body.style.overflow = '';
+}
+
+// Shared media viewers use the same keyboard and return-focus contract.
+for (const [id, label, dismiss] of [
+    ['galleryModal', 'Photo gallery', closeGallery],
+    ['photoModal', 'Photograph', closeModal],
+    ['scheduleModal', 'Training schedule', closeSchedule],
+    ['videoModal', 'Video', closeVideoModal],
+]) {
+    const dialog = document.getElementById(id);
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-label', label);
+    let opener;
+    new MutationObserver(() => {
+        if (dialog.classList.contains('active')) {
+            opener = document.activeElement;
+            dialog.querySelector('button').focus();
+        } else {
+            opener?.focus();
+        }
+    }).observe(dialog, {attributes:true, attributeFilter:['class']});
+    dialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape') dismiss();
+        if (event.key !== 'Tab') return;
+        const controls = dialog.querySelectorAll('button, video[controls], a[href]');
+        const first = controls[0], last = controls[controls.length - 1];
+        if (document.activeElement === (event.shiftKey ? first : last)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+        }
+    });
 }
 
 /* ── Schedule modal ── */

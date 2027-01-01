@@ -51,7 +51,7 @@
 html { scroll-behavior: smooth; }
 section[id], [id].dc-locations, .dc-anchor-alias { scroll-margin-top: 92px; }
 
-@media (min-width: 1380px) {
+@media (min-width: 1200px) {
   #mainNav > .max-w-7xl { max-width: 1680px; }
   .dc-nav-inner { width: min(100%, 1600px); padding-inline: 16px; gap: 14px; }
   .dc-desktop-links { display: flex !important; align-items: center; flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-end; margin-left: auto; gap: clamp(16px, 1vw, 22px); white-space: nowrap; }

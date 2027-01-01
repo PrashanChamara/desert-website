@@ -204,17 +204,17 @@
 <!-- ============================================================
      FILTER TABS
 ============================================================= -->
-<div class="bg-white sticky top-[72px] md:top-[100px] z-40 border-b border-gray-200 shadow-sm">
+<div class="bg-white border-b border-gray-200 shadow-sm" role="group" aria-label="Filter competitions">
     <div class="max-w-6xl mx-auto px-4 flex gap-2 py-3 overflow-x-auto scrollbar-hide">
-        <button onclick="filterTournaments('all')" id="filter-all" 
+        <button onclick="filterTournaments('all')" id="filter-all" aria-pressed="true"
                 class="filter-btn active-filter px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all bg-cubs-blue text-white">
             All Tournaments
         </button>
-        <button onclick="filterTournaments('Internal')" id="filter-Internal"
+        <button onclick="filterTournaments('Internal')" id="filter-Internal" aria-pressed="false"
                 class="filter-btn px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all bg-gray-100 text-gray-600 hover:bg-cubs-blue hover:text-white">
             <i class="fas fa-shield mr-1.5"></i> Academy Leagues
         </button>
-        <button onclick="filterTournaments('External')" id="filter-External"
+        <button onclick="filterTournaments('External')" id="filter-External" aria-pressed="false"
                 class="filter-btn px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider whitespace-nowrap transition-all bg-gray-100 text-gray-600 hover:bg-cubs-blue hover:text-white">
             <i class="fas fa-globe mr-1.5"></i> National & Regional
         </button>
@@ -528,6 +528,7 @@ function filterTournaments(type) {
 
     // Update button styles
     buttons.forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.id === "filter-" + type));
         btn.classList.remove('bg-cubs-blue', 'text-white');
         btn.classList.add('bg-gray-100', 'text-gray-600');
     });

@@ -1,0 +1,13 @@
+{% for name,photo,achievement,path,link in [
+    ('Mohammed Nafees','homepage/mohammed-nafees.webp','UAE U19 · Asia Cup 2026','/legends/mohammed-nafees','Meet Mohammed'),
+    ('Jordan Alvares','homepage/jordan-alvares.webp','UAE U19 · Asia Cup 2026','/legends/jordan-alvares','Meet Jordan'),
+    ('Macneil Hadley Noronha','macneil-noronha/macneil-main.webp','Chennai Super Kings · IPL 2026 replacement player','/legends/macneil-noronha','Read Macneil’s story'),
+    ('Esha Oza','player_esha.webp','UAE Women’s Cricket Captain','/girls-cricket','Girls’ cricket')
+] %}
+<a class="athlete" href="{{ path }}">
+    <img src="/static/img/{{ photo }}" loading="lazy" alt="{{ name }}" width="400" height="450">
+    <h3>{{ name }}</h3>
+    <p>{{ achievement }}</p>
+    <strong>{{ link }} ↗</strong>
+</a>
+{% endfor %}
